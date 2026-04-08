@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>成仏できない新規事業 — 登壇のご案内 | 株式会社Kamon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Noto+Serif+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== Kamon DS Tokens ===== */
+:root {
+  --bg: #f5f7fa;
+  --fg: #1a1a2e;
+  --body: #3d4b5f;
+  --primary: #0d9b9b;
+  --primary-light: #4ecdc4;
+  --primary-dark: #087f7f;
+  --accent: #e8832a;
+  --surface: #ffffff;
+  --surface-alt: #f0f4f8;
+  --border: #e2e8f0;
+  --muted: #94a3b8;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+
+  /* 供養テーマ拡張 */
+  --kuyo-warm: #f8f5f0;
+  --kuyo-ink: #2c2c2c;
+  --kuyo-stone: #8a8578;
+  --kuyo-paper: #faf8f4;
+  --kuyo-line: #d4cfc5;
+}
+
+/* ===== Reset & Base ===== */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--body);
+  background: var(--kuyo-paper);
+  line-height: 1.8;
+}
+
+/* ===== Layout ===== */
+.page {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ===== Hero Section ===== */
+.hero {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 80px 24px;
+  position: relative;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1px;
+  height: 120px;
+  background: linear-gradient(to bottom, transparent, var(--kuyo-line));
+}
+
+.hero-label {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  color: var(--kuyo-stone);
+  margin-bottom: 40px;
+  padding-top: 40px;
+}
+
+.hero-title {
+  font-family: 'Noto Serif JP', serif;
+  font-size: clamp(1.5rem, 5vw, 2.25rem);
+  font-weight: 600;
+  color: var(--fg);
+  line-height: 1.6;
+  margin-bottom: 32px;
+  letter-spacing: 0.04em;
+}
+
+.hero-title em {
+  font-style: normal;
+  color: var(--primary);
+}
+
+.hero-sub {
+  font-size: 0.9rem;
+  color: var(--kuyo-stone);
+  line-height: 2;
+  max-width: 480px;
+}
+
+.hero-scroll {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+}
+
+.hero-scroll::after {
+  content: '';
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, var(--kuyo-line), transparent);
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+/* ===== Callout ===== */
+.callout {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 24px 28px;
+  margin-bottom: 0;
+  box-shadow: var(--shadow-sm);
+}
+
+.callout-icon {
+  font-size: 1.2rem;
+  margin-bottom: 8px;
+}
+
+.callout p {
+  font-size: 0.9rem;
+  color: var(--body);
+  line-height: 1.8;
+}
+
+.callout a {
+  display: inline-block;
+  margin-top: 12px;
+  color: var(--primary);
+  font-weight: 600;
+  text-decoration: none;
+  font-size: 0.85rem;
+  transition: color 200ms;
+}
+
+.callout a:hover {
+  color: var(--primary-dark);
+}
+
+/* ===== Section Common ===== */
+.section {
+  padding: 80px 0;
+  position: relative;
+}
+
+.section + .section {
+  border-top: 1px solid var(--kuyo-line);
+}
+
+.section-number {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 0.7rem;
+  color: var(--primary);
+  letter-spacing: 0.2em;
+  margin-bottom: 12px;
+  font-weight: 500;
+}
+
+.section-title {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--fg);
+  margin-bottom: 32px;
+  letter-spacing: 0.06em;
+  line-height: 1.6;
+}
+
+/* ===== Concept Section ===== */
+.concept-text {
+  font-size: 0.95rem;
+  line-height: 2.2;
+  color: var(--body);
+}
+
+.concept-text p + p {
+  margin-top: 1.5em;
+}
+
+.concept-highlight {
+  background: linear-gradient(transparent 60%, rgba(13, 155, 155, 0.1) 60%);
+  padding: 0 2px;
+}
+
+/* ===== Channel Section ===== */
+.channel-tag {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--accent);
+  background: rgba(232, 131, 42, 0.08);
+  padding: 3px 10px;
+  border-radius: 9999px;
+  margin-bottom: 16px;
+}
+
+.channel-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.channel-list li {
+  font-size: 0.9rem;
+  color: var(--body);
+  line-height: 1.8;
+  padding-left: 16px;
+  position: relative;
+}
+
+.channel-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 11px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--kuyo-line);
+}
+
+.channel-schedule {
+  font-size: 0.9rem;
+  color: var(--body);
+  line-height: 1.8;
+}
+
+/* ===== Merit Section ===== */
+.merit-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.merit-item {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.merit-number {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Noto Serif JP', serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+.merit-content h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--fg);
+  margin-bottom: 6px;
+}
+
+.merit-content p {
+  font-size: 0.85rem;
+  color: var(--kuyo-stone);
+  line-height: 1.8;
+}
+
+/* ===== Flow Section ===== */
+.flow-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.flow-step {
+  display: flex;
+  gap: 24px;
+  align-items: stretch;
+  min-height: 120px;
+}
+
+.flow-timeline {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 48px;
+  flex-shrink: 0;
+}
+
+.flow-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 2px solid var(--primary);
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+.flow-step.active .flow-dot {
+  background: var(--primary);
+}
+
+.flow-line {
+  width: 1px;
+  flex: 1;
+  background: var(--kuyo-line);
+  margin: 4px 0;
+}
+
+.flow-card {
+  flex: 1;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 20px 24px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.flow-card-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.flow-badge {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--primary);
+  background: rgba(13, 155, 155, 0.08);
+  padding: 3px 10px;
+  border-radius: 9999px;
+  white-space: nowrap;
+}
+
+.flow-card-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--fg);
+}
+
+.flow-card p {
+  font-size: 0.85rem;
+  color: var(--kuyo-stone);
+  line-height: 1.8;
+}
+
+.flow-card ul {
+  list-style: none;
+  margin-top: 8px;
+}
+
+.flow-card ul li {
+  font-size: 0.85rem;
+  color: var(--kuyo-stone);
+  line-height: 1.8;
+  padding-left: 16px;
+  position: relative;
+}
+
+.flow-card ul li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 11px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--kuyo-line);
+}
+
+/* ===== Theme Section ===== */
+.theme-intro {
+  font-size: 0.85rem;
+  color: var(--kuyo-stone);
+  line-height: 1.8;
+  margin-bottom: 24px;
+}
+
+.theme-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.theme-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 16px 20px;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  transition: border-color 200ms, box-shadow 200ms;
+}
+
+.theme-card:hover {
+  border-color: var(--primary-light);
+  box-shadow: var(--shadow-md);
+}
+
+.theme-tag {
+  flex-shrink: 0;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--primary);
+  background: rgba(13, 155, 155, 0.08);
+  padding: 4px 10px;
+  border-radius: 9999px;
+  margin-top: 2px;
+  white-space: nowrap;
+}
+
+.theme-card p {
+  font-size: 0.9rem;
+  color: var(--body);
+  line-height: 1.7;
+}
+
+.theme-note {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-top: 20px;
+  padding-left: 16px;
+  border-left: 2px solid var(--kuyo-line);
+  line-height: 1.8;
+}
+
+/* ===== Host Section ===== */
+.host-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 32px;
+  box-shadow: var(--shadow-sm);
+}
+
+.host-header {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.host-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.host-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.host-info h3 {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.host-info .host-name {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--fg);
+  margin-bottom: 2px;
+}
+
+.host-info .host-title {
+  font-size: 0.8rem;
+  color: var(--kuyo-stone);
+}
+
+.host-bio {
+  font-size: 0.85rem;
+  color: var(--body);
+  line-height: 2;
+}
+
+.host-bio p + p {
+  margin-top: 1em;
+}
+
+.host-links {
+  display: flex;
+  gap: 16px;
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--kuyo-line);
+}
+
+.host-link {
+  font-size: 0.8rem;
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 200ms;
+}
+
+.host-link:hover {
+  color: var(--primary-dark);
+}
+
+/* ===== Request Section ===== */
+.request-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.request-list li {
+  font-size: 0.85rem;
+  color: var(--body);
+  line-height: 1.8;
+  padding-left: 20px;
+  position: relative;
+}
+
+.request-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 11px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(13, 155, 155, 0.2);
+  border: 1.5px solid var(--primary);
+}
+
+.request-list li a {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.request-note {
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+/* ===== CTA Section ===== */
+.cta-section {
+  padding: 80px 0 120px;
+  text-align: center;
+}
+
+.cta-section .section-title {
+  margin-bottom: 16px;
+}
+
+.cta-sub {
+  font-size: 0.85rem;
+  color: var(--kuyo-stone);
+  margin-bottom: 40px;
+  line-height: 1.8;
+}
+
+.cta-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--primary);
+  color: #fff;
+  padding: 16px 40px;
+  border-radius: var(--radius-sm);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 200ms, transform 200ms;
+  box-shadow: var(--shadow-md);
+}
+
+.cta-button:hover {
+  background: var(--primary-dark);
+  transform: translateY(-1px);
+}
+
+.cta-button svg {
+  width: 18px;
+  height: 18px;
+}
+
+.cta-or {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 24px 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.cta-or::before,
+.cta-or::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--kuyo-line);
+}
+
+.cta-contact {
+  font-size: 0.85rem;
+  color: var(--body);
+  line-height: 1.8;
+}
+
+.cta-contact a {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+/* ===== Footer ===== */
+.footer {
+  text-align: center;
+  padding: 40px 24px;
+  border-top: 1px solid var(--kuyo-line);
+}
+
+.footer-logo {
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--fg);
+  letter-spacing: 0.1em;
+  margin-bottom: 8px;
+}
+
+.footer-copy {
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 640px) {
+  .page { padding: 0 20px; }
+  .hero { padding: 60px 20px; min-height: 90svh; }
+  .section { padding: 60px 0; }
+  .hero-title { font-size: 1.4rem; }
+
+  .host-header {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .flow-step { gap: 16px; }
+  .flow-timeline { width: 36px; }
+  .flow-card { padding: 16px; }
+
+  .cta-button { padding: 14px 32px; font-size: 0.9rem; }
+
+  .host-card { padding: 24px; }
+  .host-links { flex-wrap: wrap; }
+}
+
+/* ===== Subtle Entry Animation ===== */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+  animation: fadeUp 0.7s ease both;
+}
+
+.section.fade-in:nth-of-type(1) { animation-delay: 0s; }
+.section.fade-in:nth-of-type(2) { animation-delay: 0.05s; }
+.section.fade-in:nth-of-type(3) { animation-delay: 0.1s; }
+.section.fade-in:nth-of-type(4) { animation-delay: 0.15s; }
+.section.fade-in:nth-of-type(5) { animation-delay: 0.2s; }
+.section.fade-in:nth-of-type(6) { animation-delay: 0.25s; }
+.section.fade-in:nth-of-type(7) { animation-delay: 0.3s; }
+.cta-section.fade-in { animation-delay: 0.35s; }
+</style>
+</head>
+<body>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-label">WEBINAR INVITATION</div>
+  <h1 class="hero-title">
+    成仏できない新規事業<br>
+    <em>- もう一度、光を。 -</em>
+  </h1>
+  <p class="hero-sub">
+    新規事業の立ち上げに携わった方なら、<br>
+    誰もが心に一つは抱えている「あの事業案」。<br>
+    その想いを、対談という形で供養しませんか。
+  </p>
+  <div class="hero-scroll">SCROLL</div>
+</section>
+
+<!-- ===== CONTENT ===== -->
+<div class="page">
+
+  <!-- CTA Callout Top -->
+  <section class="section fade-in" style="padding-bottom: 0; border-bottom: none;">
+    <div class="callout">
+      <div class="callout-icon">&#x1F56F;&#xFE0F;</div>
+      <p>ウェビナー対談シリーズ「成仏できない新規事業」へのゲスト出演のお願いです！<br>
+      ご出演をご承諾いただける方はタイムレックスでご都合の良い日程を選択お願いします！</p>
+      <a href="https://timerex.net/s/takuya.sato_e46b_c731/bbe6c211" target="_blank" rel="noopener">TimeRex 30分Ver 株式会社Kamon 代表取締役 佐藤 拓弥 | TimeRex &rarr;</a>
+    </div>
+  </section>
+
+  <!-- Concept -->
+  <section class="section fade-in">
+    <div class="section-number">01 &mdash; CONCEPT</div>
+    <h2 class="section-title">概要</h2>
+    <div class="concept-text">
+      <p>
+        新規事業の立ち上げに携わった方なら、誰もが心に一つは抱えている「あの事業案」。
+      </p>
+      <p>
+        予算がつかなかった。タイミングが合わなかった。社内の理解を得られなかった。<br>
+        理由はさまざまでも、<span class="concept-highlight">「本当はもっとやりたかった」</span>という想いは、時間が経っても消えないものです。
+      </p>
+      <p>
+        この対談シリーズでは、新規事業の責任者として奮闘された方をお招きし、「成仏できない新規事業」について、じっくりお話を伺います。
+      </p>
+      <p>
+        <span class="concept-highlight">まだ終わっていない物語を、もう一度言葉にする場</span>です。
+      </p>
+    </div>
+  </section>
+
+  <!-- Channel -->
+  <section class="section fade-in">
+    <div class="section-number">02 &mdash; CHANNEL</div>
+    <h2 class="section-title">チャンネルについて</h2>
+    <span class="channel-tag">コンセプト</span>
+    <ul class="channel-list">
+      <li>スタートアップの経営者、事業責任者、新規事業責任者をターゲットとし、「成仏できない新規事業」をテーマに赤裸々に語り合う対談シリーズです。</li>
+      <li>なぜ止まったのか、今ならどうするか、あの時見えていたもの・見えていなかったものについて、じっくりディスカッションしていきます。</li>
+      <li>参加者に対しては、時には共感と、新たな発見、そして自分の事業案を振り返るきっかけを提供し、「お土産」を持って帰ってもらうためのコンテンツを届けます！</li>
+    </ul>
+    <span class="channel-tag">配信日</span>
+    <p class="channel-schedule">隔週で1回 配信しています。</p>
+  </section>
+
+  <!-- Merit -->
+  <section class="section fade-in">
+    <div class="section-number">03 &mdash; FOR SPEAKERS</div>
+    <h2 class="section-title">登壇していただく方へ</h2>
+    <ul class="merit-list">
+      <li class="merit-item">
+        <div class="merit-number">1</div>
+        <div class="merit-content">
+          <h3>準備はほぼ不要です</h3>
+          <p>スライド作成は弊社で対応するため作成は不要。チェックや素材提供の依頼は一部あり。私が聞き手に徹します。事前の打ち合わせ30分で方向性を決め、あとは当日お話しいただくだけです。</p>
+        </div>
+      </li>
+      <li class="merit-item">
+        <div class="merit-number">2</div>
+        <div class="merit-content">
+          <h3>「未完の物語」が資産になる</h3>
+          <p>成仏できなかった事業案は、同じ挑戦をする人にとって最も価値ある知見です。語ることで、登壇者様自身の経験が「誰かの道標」に変わります。</p>
+        </div>
+      </li>
+      <li class="merit-item">
+        <div class="merit-number">3</div>
+        <div class="merit-content">
+          <h3>編集が入るので安心です</h3>
+          <p>収録後に編集を行います。言い過ぎたこと、後からカットしたい部分があれば対応可能。リラックスしてお話しください。</p>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <!-- Flow -->
+  <section class="section fade-in">
+    <div class="section-number">04 &mdash; FLOW</div>
+    <h2 class="section-title">収録について</h2>
+    <p style="font-size: 0.85rem; color: var(--kuyo-stone); margin-bottom: 12px; line-height: 1.8;">
+      15~30分の事前すり合わせ ＋ 1時間~1時間30分のお時間の中で、本編収録を行います。
+    </p>
+    <p style="font-size: 0.85rem; color: var(--kuyo-stone); margin-bottom: 28px; line-height: 1.8;">
+      収録はすべてzoomもしくは、対談形式でキャンピングカーでお迎えにあがり社内で撮影。
+    </p>
+    <div class="flow-container">
+      <div class="flow-step active">
+        <div class="flow-timeline">
+          <div class="flow-dot"></div>
+          <div class="flow-line"></div>
+        </div>
+        <div class="flow-card">
+          <div class="flow-card-header">
+            <span class="flow-badge">30 min</span>
+            <span class="flow-card-title">打ち合わせ</span>
+          </div>
+          <ul>
+            <li>収録テーマのざっくり方針の確認</li>
+            <li>話しやすいテーマを一緒に選びます</li>
+            <li>あまり事前に話しすぎると本編が盛り上がりにくいので、あくまでサクッとテーマ確認させてください！</li>
+          </ul>
+        </div>
+      </div>
+      <div class="flow-step active">
+        <div class="flow-timeline">
+          <div class="flow-dot"></div>
+          <div class="flow-line"></div>
+        </div>
+        <div class="flow-card">
+          <div class="flow-card-header">
+            <span class="flow-badge">60-90 min</span>
+            <span class="flow-card-title">本編収録</span>
+          </div>
+          <ul>
+            <li>編集が入るので、リラックスして臨んでください！後からのカットも対応します。</li>
+            <li>実際の公開は30分&times;2本くらいが目安。長くなっても、短くなっても大丈夫です。</li>
+          </ul>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-timeline">
+          <div class="flow-dot"></div>
+        </div>
+        <div class="flow-card">
+          <div class="flow-card-header">
+            <span class="flow-badge" style="background: rgba(232,131,42,0.08); color: var(--accent);">AFTER</span>
+            <span class="flow-card-title">公開・お知らせ</span>
+          </div>
+          <p>編集完了後、公開前にご確認いただきます。公開日にSNS等でお知らせをお願いできると嬉しいです。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Themes -->
+  <section class="section fade-in">
+    <div class="section-number">05 &mdash; THEMES</div>
+    <h2 class="section-title">テーマ案</h2>
+    <p class="theme-intro">
+      以下はテーマ案です。この中からお選びいただく (複数でも可 / 時間の許す限りディスカッションできればと思います)、他に話しやすいテーマを取り上げていただく、どちらでも構いません。当日相談しながら調整もOKです！
+    </p>
+    <div class="theme-grid">
+      <div class="theme-card">
+        <span class="theme-tag">A</span>
+        <p>社内で通らなかった新規事業案 &mdash; なぜ止まったのか、今ならどうするか</p>
+      </div>
+      <div class="theme-card">
+        <span class="theme-tag">B</span>
+        <p>ローンチしたけど撤退した事業 &mdash; 何が見えていて、何が見えていなかったか</p>
+      </div>
+      <div class="theme-card">
+        <span class="theme-tag">C</span>
+        <p>「これがあれば成功していた」と思うプロダクトやリソース</p>
+      </div>
+      <div class="theme-card">
+        <span class="theme-tag">D</span>
+        <p>新規事業担当者として今まさに感じている課題や壁</p>
+      </div>
+      <div class="theme-card">
+        <span class="theme-tag">E</span>
+        <p>嫉妬した他社のサービスや、「それ俺がやりたかった」と思ったもの</p>
+      </div>
+      <div class="theme-card">
+        <span class="theme-tag">F</span>
+        <p>AI時代に新規事業の作り方はどう変わるか &mdash; 今の率直な感覚</p>
+      </div>
+      <div class="theme-card">
+        <span class="theme-tag">G</span>
+        <p>もし予算やリソース制約がなかったら実現したい理想や、こんなプロダクトがあればいいのにと感じたこと</p>
+      </div>
+      <div class="theme-card">
+        <span class="theme-tag">H</span>
+        <p>最近注目している企業やサービス（AI系など昨今の時流を踏まえて）</p>
+      </div>
+    </div>
+    <p class="theme-note">
+      テーマは目安です。対談の中で自然に脱線しても大歓迎です。<br>
+      一番大切にしたいのは、あなたの「本音」が聞けることです。
+    </p>
+  </section>
+
+  <!-- Request -->
+  <section class="section fade-in">
+    <div class="section-number">06 &mdash; REQUEST</div>
+    <h2 class="section-title">ご相談ごと</h2>
+    <ul class="request-list">
+      <li>公開時に、みなさまのSNSでの拡散をお願いできるととても嬉しいです。</li>
+      <li>みなさまの会社サイトなどでもご紹介いただけると嬉しいです。その際に<a href="https://kamon-crest.co.jp/" target="_blank" rel="noopener">Kamon</a>についても触れていただけると、とってもとっても喜びます。</li>
+      <li>当社のコーポレートサイトのnews欄で、貴社のサービスについて相互に紹介することもできます！</li>
+    </ul>
+    <p class="request-note">
+      ※いずれもご無理のない範囲でご検討くださいませ！
+    </p>
+  </section>
+
+  <!-- CTA Bottom Callout -->
+  <section class="section fade-in" style="border-top: 1px solid var(--kuyo-line);">
+    <div class="callout">
+      <div class="callout-icon">&#x1F34E;</div>
+      <p>不明点、不安点あればお気軽にご相談ください。ぜひご出演お願いします！</p>
+      <a href="https://timerex.net/s/takuya.sato_e46b_c731/bbe6c211" target="_blank" rel="noopener">TimeRex 30分Ver 株式会社Kamon 代表取締役 佐藤 拓弥 | TimeRex &rarr;</a>
+    </div>
+  </section>
+
+  <!-- Host -->
+  <section class="section fade-in">
+    <div class="section-number">07 &mdash; HOST</div>
+    <h2 class="section-title">Kamon 代表取締役 佐藤 拓弥について</h2>
+    <div class="host-card">
+      <div class="host-header">
+        <div class="host-avatar">
+          <img src="https://assets.st-note.com/img/1758120389-mTEMYUifaZb2e6Gox4v3nz50.png?width=200" alt="佐藤 拓弥" loading="lazy">
+        </div>
+        <div class="host-info">
+          <h3>Host</h3>
+          <div class="host-name">佐藤 拓弥 &nbsp;|&nbsp; Takuya Sato</div>
+          <div class="host-title">株式会社Kamon 代表取締役</div>
+        </div>
+      </div>
+      <div class="host-bio">
+        <p>
+          学生時代にHR領域で起業を経験。
+        </p>
+        <p>
+          その後、株式会社サーキュレーションではIT領域でコンサルタントとして新規事業、営業、人事、PRなど、100件以上のプロジェクトを担当。プロシェアリング領域における全コンサルの中で営業成績TOPをキープ。月間MVPに累計10回以上選ばれる実績を誇る。中でも新規事業のスキームを自ら考え、プロ人材とともにいくつもの事業開発に関わる経験を持つ。
+        </p>
+        <p>
+          Kamonでは、新規事業責任者様へ幅広く支援を行なってます。
+        </p>
+      </div>
+      <div class="host-links">
+        <a href="https://x.com/kamoncrest" class="host-link" target="_blank" rel="noopener">X</a>
+        <a href="https://www.facebook.com/profile.php?id=100045034401813&locale=ja_JP" class="host-link" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://www.linkedin.com/in/%E6%8B%93%E5%BC%A5-one-%E4%BD%90%E8%97%A4-03122627a/" class="host-link" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="footer-logo">KAMON</div>
+  <div class="footer-copy">&copy; 2026 Kamon Inc. All rights reserved.</div>
+</footer>
+
+</body>
+</html>
